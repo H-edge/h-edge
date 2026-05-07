@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>H-edge — Quantitative Research</title>
+<meta name="description" content="H-edge is a quantitative research firm developing proprietary prediction systems for financial markets." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--cream:#f5f2eb;--ink:#0e0e0e;--ink2:#3a3a3a;--ink3:#888;--ink4:#bbb;--rule:#d8d4cc;--accent:#0a3d62;--accent-light:#e8f0f7;--font-serif:'Cormorant Garamond',Georgia,serif;--font-mono:'DM Mono',monospace;--font-sans:'Barlow',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--cream);border-bottom:1px solid var(--rule);padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-logo{font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:.5px;color:var(--ink);text-decoration:none}
+.nav-logo em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--ink3);text-decoration:none;letter-spacing:.5px;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-contact{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--accent);text-decoration:none;letter-spacing:.5px;border-bottom:1px solid var(--accent);padding-bottom:1px;transition:opacity .2s}
+.nav-contact:hover{opacity:.7}
+section{position:relative}
+.container{max-width:1140px;margin:0 auto;padding:0 6%}
+#hero{padding:160px 0 100px;border-bottom:1px solid var(--rule)}
+.hero-inner{display:grid;grid-template-columns:1fr 340px;gap:80px;align-items:end}
+.hero-kicker{font-family:var(--font-mono);font-size:11px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px}
+.hero-title{font-family:var(--font-serif);font-size:clamp(52px,7vw,96px);font-weight:300;line-height:1.0;letter-spacing:-1px;color:var(--ink);margin-bottom:40px}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-body{font-size:16px;font-weight:300;color:var(--ink2);line-height:1.8;max-width:520px}
+.hero-sidebar{border-left:1px solid var(--rule);padding-left:40px}
+.sidebar-item{padding:20px 0;border-bottom:1px solid var(--rule)}
+.sidebar-item:first-child{padding-top:0}
+.sidebar-item:last-child{border-bottom:none}
+.sidebar-label{font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--ink4);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.sidebar-value{font-family:var(--font-serif);font-size:28px;font-weight:600;color:var(--ink);letter-spacing:-.5px;line-height:1}
+.sidebar-sub{font-family:var(--font-mono);font-size:10px;color:var(--ink3);margin-top:4px}
+#about{padding:100px 0;border-bottom:1px solid var(--rule)}
+.about-grid{display:grid;grid-template-columns:280px 1fr;gap:80px}
+.about-label{font-family:var(--font-serif);font-size:44px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.1;padding-top:4px}
+.about-lead{font-family:var(--font-serif);font-size:24px;font-weight:400;color:var(--ink);line-height:1.5;margin-bottom:32px;border-top:1px solid var(--ink);padding-top:24px}
+.about-body{font-size:15px;font-weight:300;color:var(--ink2);line-height:1.9;columns:2;column-gap:40px}
+#domains{padding:0;border-bottom:1px solid var(--rule)}
+.domains-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule)}
+.domain-cell{border-right:1px solid var(--rule);padding:64px 40px;transition:background .2s}
+.domain-cell:last-child{border-right:none}
+.domain-cell:hover{background:rgba(10,61,98,.03)}
+.domain-num{font-family:var(--font-mono);font-size:10px;color:var(--ink4);letter-spacing:1px;margin-bottom:24px}
+.domain-title{font-family:var(--font-serif);font-size:22px;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:16px}
+.domain-desc{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.75}
+#infrastructure{padding:100px 0;border-bottom:1px solid var(--rule);background:var(--ink);color:var(--cream)}
+.infra-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.infra-label{font-family:var(--font-mono);font-size:10px;color:var(--ink4);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;border-top:1px solid #333;padding-top:20px}
+.infra-title{font-family:var(--font-serif);font-size:clamp(36px,4vw,56px);font-weight:300;line-height:1.1;color:var(--cream);margin-bottom:32px}
+.infra-title em{font-style:italic;color:#7fb3d3}
+.infra-body{font-size:15px;font-weight:300;color:#aaa;line-height:1.9}
+.spec-row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid #222;gap:16px}
+.spec-row:first-child{border-top:1px solid #222}
+.spec-name{font-family:var(--font-sans);font-size:13px;font-weight:300;color:#888;flex:1}
+.spec-val{font-family:var(--font-mono);font-size:12px;font-weight:500;color:#7fb3d3;text-align:right;flex-shrink:0}
+.spec-val.hi{color:#a8d5b0}
+.spec-val.lo{color:#666}
+#approach{padding:100px 0;border-bottom:1px solid var(--rule)}
+.approach-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:80px}
+.approach-title{font-family:var(--font-serif);font-size:clamp(36px,4vw,56px);font-weight:300;line-height:1.1;color:var(--ink)}
+.approach-title em{font-style:italic;color:var(--accent)}
+.approach-intro{font-size:15px;font-weight:300;color:var(--ink2);line-height:1.9;border-left:2px solid var(--rule);padding-left:28px}
+.approach-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.pillar{background:var(--cream);padding:40px 32px;transition:background .2s}
+.pillar:hover{background:#fff}
+.pillar-num{font-family:var(--font-mono);font-size:11px;font-weight:300;color:var(--ink4);letter-spacing:1px;margin-bottom:20px}
+.pillar-title{font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--ink);margin-bottom:12px;line-height:1.3}
+.pillar-body{font-size:13px;font-weight:300;color:var(--ink3);line-height:1.75}
+#contact{padding:120px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-title{font-family:var(--font-serif);font-size:clamp(40px,5vw,72px);font-weight:300;line-height:1.0;color:var(--ink);margin-bottom:32px}
+.contact-title em{font-style:italic;color:var(--accent)}
+.contact-body{font-size:15px;font-weight:300;color:var(--ink2);line-height:1.9;margin-bottom:40px}
+.contact-email{display:inline-block;font-family:var(--font-serif);font-size:22px;font-weight:400;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .2s}
+.contact-email:hover{opacity:.7}
+.contact-info-block{padding-top:24px;border-top:1px solid var(--rule)}
+.info-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:13px}
+.info-key{font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--ink4);letter-spacing:1px;text-transform:uppercase}
+.info-val{font-family:var(--font-sans);font-weight:400;color:var(--ink2)}
+footer{background:var(--ink);color:#555;padding:28px 6%;display:flex;justify-content:space-between;align-items:center}
+.footer-logo{font-family:var(--font-serif);font-size:16px;font-weight:600;color:#888}
+.footer-copy{font-family:var(--font-mono);font-size:10px;color:#444;letter-spacing:.5px}
+.ticker-strip{background:var(--accent);height:28px;overflow:hidden;display:flex;align-items:center;margin-top:56px}
+.ticker-inner{display:flex;animation:scroll 60s linear infinite;white-space:nowrap}
+.t-item{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,.65);padding:0 28px;border-right:1px solid rgba(255,255,255,.15);height:28px;display:inline-flex;align-items:center;gap:10px}
+.t-item .val{color:#fff;font-weight:500}
+.t-item .pos{color:#7fe8a0}
+.t-item .neg{color:#f89c8a}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(max-width:900px){
+  .hero-inner,.about-grid,.infra-grid,.approach-header,.contact-grid{grid-template-columns:1fr}
+  .domains-row{grid-template-columns:1fr 1fr}
+  .approach-pillars{grid-template-columns:1fr}
+  .hero-sidebar{border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:40px}
+  .about-body{columns:1}
+  .nav-links{display:none}
+}
+@media(max-width:600px){.domains-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">H<em>-</em>edge</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#domains">Research</a></li>
+    <li><a href="#infrastructure">Infrastructure</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-contact">Get in touch</a>
+</nav>
+
+<div class="ticker-strip"><div class="ticker-inner" id="ticker"></div></div>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-kicker">Quantitative Research — Est. 2025</p>
+        <h1 class="hero-title">Predicting<br/>market<br/><em>structure.</em></h1>
+        <p class="hero-body">H-edge is a quantitative research firm developing proprietary predictive systems at the frontier of financial markets. We combine rigorous mathematical modeling with modern machine learning to extract signal from high-frequency market data.</p>
+      </div>
+      <div class="hero-sidebar">
+        <div class="sidebar-item">
+          <div class="sidebar-label">Focus</div>
+          <div class="sidebar-value">Crypto<br/>Derivatives</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Approach</div>
+          <div class="sidebar-value">HFT &<br/>Prediction</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Data processed</div>
+          <div class="sidebar-value">4TB+</div>
+          <div class="sidebar-sub">per month, live market feeds</div>
+        </div>
+        <div class="sidebar-item">
+          <div class="sidebar-label">Systems online</div>
+          <div class="sidebar-value">24 / 7</div>
+          <div class="sidebar-sub">continuous market coverage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-label">What<br/>we<br/>do.</div>
+      <div>
+        <p class="about-lead">We build systems that understand markets — not just react to them.</p>
+        <div class="about-body">
+          <p>H-edge sits at the intersection of quantitative finance, applied mathematics, and systems engineering. Our research targets the microstructure of financial markets: the dynamics of order flow, the emergence of short-term price trends, and the probabilistic structures underlying high-frequency price movements.</p>
+          <p style="margin-top:1em">Our systems operate continuously, ingesting and processing large volumes of real-time market data across multiple venues. Every model we deploy is grounded in peer-reviewed research and validated against rigorous empirical standards before going live.</p>
+          <p style="margin-top:1em">We are a small, technical founding team. We build everything in-house — from low-latency execution infrastructure to the mathematical frameworks that drive it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="domains">
+  <div class="domains-row">
+    <div class="domain-cell" style="padding-left:6%">
+      <div class="domain-num">01</div>
+      <h3 class="domain-title">Market<br/>Microstructure</h3>
+      <p class="domain-desc">Order book dynamics, price impact modeling, and real-time signal extraction from high-frequency market data streams.</p>
+    </div>
+    <div class="domain-cell">
+      <div class="domain-num">02</div>
+      <h3 class="domain-title">Stochastic<br/>Modeling</h3>
+      <p class="domain-desc">Probabilistic frameworks for volatility, price dynamics, and regime detection grounded in academic stochastic calculus.</p>
+    </div>
+    <div class="domain-cell">
+      <div class="domain-num">03</div>
+      <h3 class="domain-title">Deep<br/>Learning</h3>
+      <p class="domain-desc">Recurrent and hybrid neural architectures for time-series prediction, trained on terabytes of tick-level financial data.</p>
+    </div>
+    <div class="domain-cell" style="padding-right:6%">
+      <div class="domain-num">04</div>
+      <h3 class="domain-title">Execution<br/>Systems</h3>
+      <p class="domain-desc">Sub-millisecond order routing and risk management pipelines, co-located with exchange infrastructure for minimal latency.</p>
+    </div>
+  </div>
+</section>
+
+<section id="infrastructure">
+  <div class="container">
+    <div class="infra-grid">
+      <div>
+        <p class="infra-label">Research Infrastructure</p>
+        <h2 class="infra-title">Compute-<br/><em>intensive</em><br/>by nature.</h2>
+        <p class="infra-body">Quantitative research at our level is inseparable from heavy computation. Training complex predictive models on billions of market observations, running continuous inference pipelines at low latency, storing and querying terabytes of tick-level data — these are not operational overheads. They are the research itself.<br/><br/>Our infrastructure requirements scale directly with our ambitions: more markets, finer data granularity, and more sophisticated models all translate into more compute, more storage, and tighter latency constraints. Cloud infrastructure, and AWS in particular, is the natural foundation for this kind of work.</p>
+      </div>
+      <div>
+        <div class="spec-row"><span class="spec-name">Live data ingestion</span><span class="spec-val">Multiple WebSocket feeds, 24/7</span></div>
+        <div class="spec-row"><span class="spec-name">Order book resolution</span><span class="spec-val">100ms · multi-level depth</span></div>
+        <div class="spec-row"><span class="spec-name">Data volume / month</span><span class="spec-val hi">4+ TB raw tick data</span></div>
+        <div class="spec-row"><span class="spec-name">Model inference latency</span><span class="spec-val hi">&lt; 5ms end-to-end</span></div>
+        <div class="spec-row"><span class="spec-name">Model training (current)</span><span class="spec-val lo">CPU-only · hours per cycle</span></div>
+        <div class="spec-row"><span class="spec-name">Model training (target)</span><span class="spec-val hi">GPU-accelerated · daily cycles</span></div>
+        <div class="spec-row"><span class="spec-name">Active markets</span><span class="spec-val">BTC, ETH · expanding</span></div>
+        <div class="spec-row"><span class="spec-name">Execution runtime</span><span class="spec-val">Rust · AWS EC2 co-located</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="container">
+    <div class="approach-header">
+      <h2 class="approach-title">Research<br/><em>first,</em><br/>always.</h2>
+      <p class="approach-intro">Every system we build begins with a question grounded in academic literature. We do not deploy models we do not understand, and we do not trade strategies we cannot validate. Our edge comes from the rigour of our process as much as from the quality of our signals.</p>
+    </div>
+    <div class="approach-pillars">
+      <div class="pillar">
+        <div class="pillar-num">— 01</div>
+        <h3 class="pillar-title">Academic Foundation</h3>
+        <p class="pillar-body">Every model and methodology traces back to peer-reviewed research in quantitative finance and machine learning. We build on established theoretical ground before extending it.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">— 02</div>
+        <h3 class="pillar-title">Empirical Validation</h3>
+        <p class="pillar-body">No strategy goes live without rigorous out-of-sample testing on tick-level historical data and continuous monitoring against statistical benchmarks in production.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">— 03</div>
+        <h3 class="pillar-title">System Integrity</h3>
+        <p class="pillar-body">Our research and execution layers are separately engineered and independently testable. Risk management is not an afterthought — it is embedded at every level of the architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-title">Let's<br/><em>talk.</em></h2>
+        <p class="contact-body">We are open to conversations with research collaborators, institutional partners, infrastructure providers, and investors aligned with our long-term vision for systematic quantitative trading.</p>
+        <a href="mailto:h-edge.ventura@proton.me" class="contact-email">h-edge.ventura@proton.me</a>
+      </div>
+      <div class="contact-info-block">
+        <div class="info-row"><span class="info-key">Company</span><span class="info-val">H-edge SAS</span></div>
+        <div class="info-row"><span class="info-key">Sector</span><span class="info-val">Quantitative Finance / Fintech</span></div>
+        <div class="info-row"><span class="info-key">Stage</span><span class="info-val">Early Stage</span></div>
+        <div class="info-row"><span class="info-key">Founded</span><span class="info-val">2025</span></div>
+        <div class="info-row"><span class="info-key">Infrastructure</span><span class="info-val">Amazon Web Services</span></div>
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">France</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">H-edge</div>
+  <div class="footer-copy">© 2025 H-edge SAS — All rights reserved</div>
+  <div style="font-family:var(--font-mono);font-size:10px;color:#333">Quantitative Research</div>
+</footer>
+
+<script>
+const items=[
+  {label:'BTC/USDT',val:'$94,210',chg:'+1.24%',up:true},
+  {label:'ETH/USDT',val:'$3,184',chg:'+0.88%',up:true},
+  {label:'SOL/USDT',val:'$148.7',chg:'−0.32%',up:false},
+  {label:'REALIZED VOL · BTC 30D',val:'42.1%',chg:'HIGH REGIME',up:true},
+  {label:'INFERENCE LATENCY',val:'2.3ms',chg:'p99 · 4.1ms',up:true},
+  {label:'DATA INGESTED TODAY',val:'142 GB',chg:'LIVE',up:true},
+  {label:'ACTIVE MODELS',val:'7',chg:'RUNNING',up:true},
+  {label:'SIGNAL STATUS',val:'ACTIVE',chg:'CONF > 0.80',up:true},
+];
+const el=document.getElementById('ticker');
+const full=[...items,...items];
+el.innerHTML=full.map(i=>`<span class="t-item"><span>${i.label}</span><span class="val">${i.val}</span><span class="${i.up?'pos':'neg'}">${i.chg}</span></span>`).join('');
+</script>
+</body>
+</html>
